@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.pilot.example
+!.env.preprod.example
+!.env.production.example
+
+# Build outputs
+dist/
+release/
+reports/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Local databases and backups
+data/
+backups/
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated TypeScript / Vite artifacts
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# Local screenshots and temporary artifacts
+screenshots/
+headless-login.png
+*.log
+*.tmp
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/

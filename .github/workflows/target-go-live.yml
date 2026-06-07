@@ -1,0 +1,106 @@
+name: Target Go-Live Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      production_base_url:
+        description: HTTPS base URL of the deployed customer target environment.
+        required: true
+        type: string
+      provider_contract_strict:
+        description: Require all six provider proxies to pass strict dry-run checks.
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+jobs:
+  target-go-live-check:
+    name: Target environment strict gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: preproduction
+
+    env:
+      APP_MODE: production
+      VITE_APP_MODE: production
+      NODE_ENV: production
+      PRODUCTION_ENV_STRICT: 'true'
+      PROVIDER_CONTRACT_STRICT: ${{ inputs.provider_contract_strict }}
+      SMOKE_EXPECT_PRODUCTION: 'true'
+      LOAD_EXPECT_PRODUCTION: 'true'
+      EXTERNAL_PROVIDER_MODE: real
+      TASK_GENERATION_SCHEDULER_ENABLED: 'true'
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+      PAYMENT_CALLBACK_TOKEN: ${{ secrets.PAYMENT_CALLBACK_TOKEN }}
+      SMS_CALLBACK_TOKEN: ${{ secrets.SMS_CALLBACK_TOKEN }}
+      TICNOTE_ANALYSIS_CALLBACK_TOKEN: ${{ secrets.TICNOTE_ANALYSIS_CALLBACK_TOKEN }}
+      REAL_POS_PROVIDER_ENABLED: 'true'
+      REAL_CRM_PROVIDER_ENABLED: 'true'
+      REAL_WECOM_PROVIDER_ENABLED: 'true'
+      REAL_TICNOTE_PROVIDER_ENABLED: 'true'
+      REAL_SMS_PROVIDER_ENABLED: 'true'
+      REAL_PAYMENT_PROVIDER_ENABLED: 'true'
+      POS_PROVIDER_PROXY_URL: ${{ secrets.POS_PROVIDER_PROXY_URL }}
+      CRM_PROVIDER_PROXY_URL: ${{ secrets.CRM_PROVIDER_PROXY_URL }}
+      WECOM_PROVIDER_PROXY_URL: ${{ secrets.WECOM_PROVIDER_PROXY_URL }}
+      TICNOTE_PROVIDER_PROXY_URL: ${{ secrets.TICNOTE_PROVIDER_PROXY_URL }}
+      SMS_PROVIDER_PROXY_URL: ${{ secrets.SMS_PROVIDER_PROXY_URL }}
+      PAYMENT_PROVIDER_PROXY_URL: ${{ secrets.PAYMENT_PROVIDER_PROXY_URL }}
+      PRODUCTION_SMOKE_BASE_URL: ${{ inputs.production_base_url }}
+      PRODUCTION_SMOKE_USER_ID: ${{ secrets.PRODUCTION_SMOKE_USER_ID }}
+      PRODUCTION_SMOKE_PASSWORD: ${{ secrets.PRODUCTION_SMOKE_PASSWORD }}
+      PRODUCTION_LOAD_BASE_URL: ${{ inputs.production_base_url }}
+      PRODUCTION_LOAD_USER_ID: ${{ secrets.PRODUCTION_LOAD_USER_ID }}
+      PRODUCTION_LOAD_PASSWORD: ${{ secrets.PRODUCTION_LOAD_PASSWORD }}
+      TARGET_DATA_IMPORT_EXPECT_PRODUCTION: 'true'
+      TARGET_DATA_IMPORT_BASE_URL: ${{ inputs.production_base_url }}
+      TARGET_DATA_IMPORT_USER_ID: ${{ secrets.PRODUCTION_SMOKE_USER_ID }}
+      TARGET_DATA_IMPORT_PASSWORD: ${{ secrets.PRODUCTION_SMOKE_PASSWORD }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify customer target environment
+        run: npm run go-live:target-check
+
+      - name: Generate final release evidence after successful target gate
+        if: success()
+        env:
+          TARGET_GO_LIVE_CHECK_PASSED_AT: ${{ github.run_id }}-${{ github.run_attempt }}
+          POSTGRES_REHEARSAL_PASSED_AT: ${{ github.run_id }}-${{ github.run_attempt }}
+          PROVIDER_CONTRACT_PASSED_AT: ${{ github.run_id }}-${{ github.run_attempt }}
+          TARGET_DATA_IMPORT_PASSED_AT: ${{ github.run_id }}-${{ github.run_attempt }}
+          PRODUCTION_SMOKE_PASSED_AT: ${{ github.run_id }}-${{ github.run_attempt }}
+          LOAD_TEST_PASSED_AT: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: npm run release:evidence
+
+      - name: Generate final release evidence after failed target gate
+        if: failure()
+        run: npm run release:evidence
+
+      - name: Build safe target evidence pack
+        if: always()
+        run: npm run target:evidence-pack
+
+      - name: Upload target verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: laoyou-vip-target-go-live-evidence
+          if-no-files-found: ignore
+          path: |
+            reports/**

@@ -1,0 +1,131 @@
+.assignment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 430px;
+  gap: 16px;
+  align-items: start;
+}
+
+.assignment-table-card,
+.assignment-detail-card {
+  min-width: 0;
+}
+
+.assignment-queue-list {
+  display: grid;
+  gap: 12px;
+}
+
+.assignment-queue-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.assignment-queue-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.assignment-queue-item.active {
+  border-color: #b42318;
+  background: #fff7f6;
+}
+
+.assignment-queue-main {
+  min-width: 0;
+}
+
+.assignment-queue-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.assignment-queue-head > strong {
+  flex: 0 0 auto;
+  color: #111827;
+}
+
+.assignment-queue-reason {
+  margin: 8px 0 10px !important;
+  color: #475467;
+}
+
+.assignment-queue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #667085;
+  font-size: 13px;
+}
+
+.assignment-queue-meta span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f8fafc;
+}
+
+.assignment-queue-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recommendation-item {
+  margin-bottom: 10px;
+  padding: 12px !important;
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.recommendation-item.active {
+  border-color: #b42318;
+  background: #fff7f6;
+}
+
+.recommendation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.assignment-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.assignment-mini-grid span {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475467;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 1280px) {
+  .assignment-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .assignment-queue-item {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-queue-actions {
+    justify-content: flex-start;
+  }
+}

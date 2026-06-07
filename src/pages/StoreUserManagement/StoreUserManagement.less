@@ -1,0 +1,167 @@
+.store-user-page {
+  .store-user-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .org-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .org-metric-card {
+    min-width: 0;
+  }
+
+  .org-metric-card span,
+  .store-card-body span,
+  .unbound-user-item span {
+    color: #667085;
+    font-size: 12px;
+  }
+
+  .org-metric-card strong {
+    display: block;
+    margin-top: 8px;
+    color: #101828;
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  .org-metric-card p {
+    margin: 8px 0 0;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  .org-metric-card.warning {
+    border-left: 4px solid #f79009;
+  }
+
+  .store-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .store-summary-card {
+    min-width: 0;
+  }
+
+  .store-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .store-card-head strong {
+    color: #101828;
+    font-size: 16px;
+  }
+
+  .store-card-head p {
+    margin: 5px 0 0;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  .store-card-body {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .store-card-body > div {
+    border: 1px solid #eaecf0;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f9fafb;
+  }
+
+  .store-card-body strong {
+    display: block;
+    margin-top: 5px;
+    color: #101828;
+    font-size: 18px;
+  }
+
+  .store-sales-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .org-side-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .role-stat-list,
+  .unbound-user-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .role-stat-item,
+  .unbound-user-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid #eaecf0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fff;
+  }
+
+  .role-stat-item span {
+    color: #475467;
+    font-size: 13px;
+  }
+
+  .role-stat-item strong {
+    color: #101828;
+    font-size: 18px;
+  }
+
+  .unbound-user-item > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  .unbound-user-item strong {
+    color: #101828;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .store-user-page {
+    .org-metric-grid,
+    .store-card-grid,
+    .org-side-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  .store-user-page {
+    .store-card-body {
+      grid-template-columns: 1fr;
+    }
+
+    .unbound-user-item {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}

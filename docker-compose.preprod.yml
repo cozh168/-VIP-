@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: laoyou-vip-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-laoyou_vip}
+      POSTGRES_USER: ${POSTGRES_USER:-laoyou_vip}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - laoyou_vip_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-laoyou_vip} -d ${POSTGRES_DB:-laoyou_vip}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laoyou-vip-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8787}:8787"
+    environment:
+      PORT: 8787
+      APP_MODE: production
+      VITE_APP_MODE: production
+      NODE_ENV: production
+      SERVE_STATIC_FRONTEND: "true"
+      STATIC_FRONTEND_DIR: /app/dist
+      DATABASE_URL: postgres://${POSTGRES_USER:-laoyou_vip}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-laoyou_vip}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-28800}
+      PAYMENT_CALLBACK_TOKEN: ${PAYMENT_CALLBACK_TOKEN:?set PAYMENT_CALLBACK_TOKEN}
+      SMS_CALLBACK_TOKEN: ${SMS_CALLBACK_TOKEN:?set SMS_CALLBACK_TOKEN}
+      TICNOTE_ANALYSIS_CALLBACK_TOKEN: ${TICNOTE_ANALYSIS_CALLBACK_TOKEN:?set TICNOTE_ANALYSIS_CALLBACK_TOKEN}
+      EXTERNAL_PROVIDER_MODE: real
+      TASK_GENERATION_SCHEDULER_ENABLED: ${TASK_GENERATION_SCHEDULER_ENABLED:-true}
+      REAL_POS_PROVIDER_ENABLED: ${REAL_POS_PROVIDER_ENABLED:-false}
+      REAL_CRM_PROVIDER_ENABLED: ${REAL_CRM_PROVIDER_ENABLED:-false}
+      REAL_WECOM_PROVIDER_ENABLED: ${REAL_WECOM_PROVIDER_ENABLED:-false}
+      REAL_TICNOTE_PROVIDER_ENABLED: ${REAL_TICNOTE_PROVIDER_ENABLED:-false}
+      REAL_SMS_PROVIDER_ENABLED: ${REAL_SMS_PROVIDER_ENABLED:-false}
+      REAL_PAYMENT_PROVIDER_ENABLED: ${REAL_PAYMENT_PROVIDER_ENABLED:-false}
+      POS_PROVIDER_PROXY_URL: ${POS_PROVIDER_PROXY_URL:-}
+      CRM_PROVIDER_PROXY_URL: ${CRM_PROVIDER_PROXY_URL:-}
+      WECOM_PROVIDER_PROXY_URL: ${WECOM_PROVIDER_PROXY_URL:-}
+      TICNOTE_PROVIDER_PROXY_URL: ${TICNOTE_PROVIDER_PROXY_URL:-}
+      SMS_PROVIDER_PROXY_URL: ${SMS_PROVIDER_PROXY_URL:-}
+      PAYMENT_PROVIDER_PROXY_URL: ${PAYMENT_PROVIDER_PROXY_URL:-}
+      POS_PROVIDER_PROXY_TOKEN: ${POS_PROVIDER_PROXY_TOKEN:-}
+      CRM_PROVIDER_PROXY_TOKEN: ${CRM_PROVIDER_PROXY_TOKEN:-}
+      WECOM_PROVIDER_PROXY_TOKEN: ${WECOM_PROVIDER_PROXY_TOKEN:-}
+      TICNOTE_PROVIDER_PROXY_TOKEN: ${TICNOTE_PROVIDER_PROXY_TOKEN:-}
+      SMS_PROVIDER_PROXY_TOKEN: ${SMS_PROVIDER_PROXY_TOKEN:-}
+      PAYMENT_PROVIDER_PROXY_TOKEN: ${PAYMENT_PROVIDER_PROXY_TOKEN:-}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:8787/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  laoyou_vip_postgres:

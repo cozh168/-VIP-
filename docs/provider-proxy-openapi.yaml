@@ -1,0 +1,369 @@
+openapi: 3.0.3
+info:
+  title: 老友批萨 VIP 系统 Provider Proxy Contract
+  version: 1.0.0
+  description: >
+    POS、CRM、企业微信、TicNote、短信和支付代理服务统一契约。
+    代理服务负责保存厂商 Secret、签名、重试和回调验签；VIP 系统只调用代理并记录证据。
+servers:
+  - url: https://provider-proxy.example.com
+paths:
+  /health:
+    get:
+      summary: 连接测试
+      parameters:
+        - name: provider
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Provider'
+      responses:
+        '200':
+          description: 代理可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /sync:
+    post:
+      summary: 数据同步 dry-run 或真实同步
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyncRequest'
+      responses:
+        '200':
+          description: 同步结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncResponse'
+  /wecom/send:
+    post:
+      summary: 发送企业微信消息
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WecomSendRequest'
+      responses:
+        '200':
+          description: 发送结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendResponse'
+  /sms/send:
+    post:
+      summary: 发送短信
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SmsSendRequest'
+      responses:
+        '200':
+          description: 发送结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendResponse'
+  /payment/orders:
+    post:
+      summary: 创建支付订单
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentOrderRequest'
+      responses:
+        '200':
+          description: 支付订单创建结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderResponse'
+  /payment/status:
+    post:
+      summary: 查询支付状态
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentStatusRequest'
+      responses:
+        '200':
+          description: 支付状态
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentStatusResponse'
+  /conversation/analyze:
+    post:
+      summary: 通义听悟 / 对话分析
+      description: >
+        audioUrl 存在时代理优先提交通义听悟离线转写和分析；没有 audioUrl 时使用 transcript 做文本对话分析。
+        可同步返回 success，也可返回 pending + taskId，并在完成后回调 VIP 系统 callbackUrl。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConversationAnalyzeRequest'
+      responses:
+        '200':
+          description: 分析结果或异步任务
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConversationAnalyzeResponse'
+components:
+  schemas:
+    Provider:
+      type: string
+      enum: [POS, CRM, 企业微信, TicNote, 短信, 支付]
+    ApiResponse:
+      type: object
+      required: [success, data]
+      properties:
+        success:
+          type: boolean
+        data:
+          nullable: true
+        message:
+          type: string
+        errorCode:
+          type: string
+          enum: [NOT_CONFIGURED, PROVIDER_ERROR, PROVIDER_TIMEOUT, SIGNATURE_INVALID, IDEMPOTENCY_CONFLICT]
+        traceId:
+          type: string
+    ContractFields:
+      type: object
+      required: [provider, dryRun, contractCheck, idempotencyKey]
+      properties:
+        provider:
+          $ref: '#/components/schemas/Provider'
+        dryRun:
+          type: boolean
+          description: 契约自检必须为 true，代理不能真实触达客户或真实收款；正式运行请求必须显式传 false。
+        contractCheck:
+          type: boolean
+          description: 契约自检为 true；正式运行请求为 false。
+        idempotencyKey:
+          type: string
+          description: 幂等键。契约自检和正式运行都必须提供，代理需按该键去重。
+    HealthResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              required: [ok]
+              properties:
+                ok:
+                  type: boolean
+                message:
+                  type: string
+    SyncRequest:
+      allOf:
+        - $ref: '#/components/schemas/ContractFields'
+    SyncResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                ok:
+                  type: boolean
+                successCount:
+                  type: integer
+                failedCount:
+                  type: integer
+    WecomSendRequest:
+      allOf:
+        - $ref: '#/components/schemas/ContractFields'
+        - type: object
+          required: [externalUserId, content]
+          properties:
+            externalUserId:
+              type: string
+            content:
+              type: string
+    SmsSendRequest:
+      allOf:
+        - $ref: '#/components/schemas/ContractFields'
+        - type: object
+          required: [phone, content]
+          properties:
+            phone:
+              type: string
+            content:
+              type: string
+    SendResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              required: [providerMessageId, status]
+              properties:
+                providerMessageId:
+                  type: string
+                status:
+                  type: string
+                deliveredAt:
+                  type: string
+    PaymentOrderRequest:
+      allOf:
+        - $ref: '#/components/schemas/ContractFields'
+        - type: object
+          required: [orderId, channel, amount, productName]
+          properties:
+            orderId:
+              type: string
+            channel:
+              type: string
+            amount:
+              type: number
+            productName:
+              type: string
+    PaymentOrderResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              required: [paymentStatus]
+              properties:
+                paymentStatus:
+                  type: string
+                paymentUrl:
+                  type: string
+                qrCodeUrl:
+                  type: string
+                transactionNo:
+                  type: string
+    PaymentStatusRequest:
+      allOf:
+        - $ref: '#/components/schemas/ContractFields'
+        - type: object
+          properties:
+            orderId:
+              type: string
+            transactionNo:
+              type: string
+    PaymentStatusResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              required: [paymentStatus]
+              properties:
+                paymentStatus:
+                  type: string
+    ConversationAnalyzeRequest:
+      allOf:
+        - $ref: '#/components/schemas/ContractFields'
+        - type: object
+          required: [sourceType, sourceId, idempotencyKey]
+          properties:
+            sourceType:
+              type: string
+              enum: [TicNote, 企业微信, 短信, 手动跟进]
+            sourceId:
+              type: string
+            customerId:
+              type: string
+            salesId:
+              type: string
+            storeId:
+              type: string
+            audioUrl:
+              type: string
+            transcript:
+              type: string
+            summary:
+              type: string
+            customerContext:
+              type: object
+              additionalProperties: true
+            callbackUrl:
+              type: string
+    ConversationAnalyzeResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              required: [analysisStatus]
+              properties:
+                analysisStatus:
+                  type: string
+                  enum: [pending, success, failed, needs_review]
+                taskId:
+                  type: string
+                provider:
+                  type: string
+                  enum: [通义听悟, 对话分析, 规则兜底]
+                customerIntent:
+                  type: string
+                emotion:
+                  type: string
+                  enum: [积极, 中性, 消极]
+                riskSignals:
+                  type: array
+                  items:
+                    type: string
+                objections:
+                  type: array
+                  items:
+                    type: string
+                preferences:
+                  type: array
+                  items:
+                    type: string
+                nextActions:
+                  type: array
+                  items:
+                    type: string
+                qualityScore:
+                  type: integer
+                qualityDimensions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      key:
+                        type: string
+                      label:
+                        type: string
+                      score:
+                        type: integer
+                      comment:
+                        type: string
+                suggestedTags:
+                  type: array
+                  items:
+                    type: string
+                confidence:
+                  type: integer
+                modelVersion:
+                  type: string
+                rawResultMasked:
+                  type: string
+                failureReason:
+                  type: string

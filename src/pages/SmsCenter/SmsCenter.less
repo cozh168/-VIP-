@@ -1,0 +1,149 @@
+.sms-center-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sms-command-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.sms-send-card {
+  position: sticky;
+  top: 84px;
+}
+
+.sms-preview-box {
+  padding: 14px;
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  background: #fcfcfd;
+}
+
+.sms-preview-box span {
+  display: block;
+  margin-bottom: 8px;
+  color: #667085;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sms-preview-box .ant-typography {
+  margin-bottom: 0;
+  color: #111827;
+}
+
+.sms-compliance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sms-compliance-grid > div {
+  padding: 12px;
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.sms-compliance-grid span {
+  display: block;
+  color: #667085;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.sms-compliance-grid strong {
+  color: #111827;
+  font-size: 22px;
+}
+
+.sms-candidate-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sms-candidate-card {
+  appearance: none;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #eaecf0;
+  border-left: 5px solid #039855;
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.sms-candidate-card:hover:not(:disabled) {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.sms-candidate-card.blocked {
+  border-left-color: #b42318;
+  background: #fffbfa;
+  cursor: not-allowed;
+}
+
+.sms-candidate-card.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.sms-candidate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sms-candidate-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  color: #475467;
+  font-size: 13px;
+}
+
+.sms-candidate-main span,
+.sms-candidate-main em,
+.sms-candidate-main small {
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: #f8fafc;
+  font-style: normal;
+}
+
+.sms-candidate-last {
+  margin: 10px 0 0 !important;
+  color: #667085;
+  font-size: 13px;
+}
+
+@media (max-width: 1280px) {
+  .sms-command-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sms-send-card {
+    position: static;
+  }
+}
+
+@media (max-width: 860px) {
+  .sms-candidate-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sms-candidate-main {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,140 @@
+.task-category-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.task-category-card {
+  display: grid;
+  gap: 4px;
+  min-height: 82px;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.task-category-card:hover,
+.task-category-card.active {
+  border-color: #b42318;
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08);
+}
+
+.task-category-card.active {
+  background: #fff7f5;
+}
+
+.task-category-card span {
+  color: #475467;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.task-category-card strong {
+  color: #101828;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.task-category-card em {
+  color: #667085;
+  font-size: 12px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.task-ledger-table .ant-table {
+  font-size: 14px;
+}
+
+.task-ledger-table .ant-table-thead > tr > th {
+  white-space: nowrap;
+}
+
+.task-ledger-table .ant-table-cell {
+  vertical-align: middle;
+}
+
+.task-ledger-table .ant-tag {
+  max-width: 100%;
+  margin-inline-end: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.task-ledger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.task-ledger-actions .ant-btn {
+  margin: 0;
+}
+
+.task-board-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(260px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.task-board-stage {
+  min-width: 260px;
+  overflow: hidden;
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.task-board-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #eaecf0;
+  background: #fff;
+}
+
+.task-board-stage-head strong {
+  display: block;
+  color: #101828;
+  font-size: 15px;
+}
+
+.task-board-stage-head span {
+  display: block;
+  margin-top: 2px;
+  color: #667085;
+  font-size: 12px;
+}
+
+.task-board-stage-body {
+  display: grid;
+  gap: 10px;
+  max-height: 760px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.task-board-stage-body .task-card {
+  margin: 0;
+}
+
+@media (max-width: 1280px) {
+  .task-category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .task-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

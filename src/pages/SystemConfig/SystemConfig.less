@@ -1,0 +1,331 @@
+.system-config-page {
+  .system-config-tabs {
+    .ant-tabs-nav {
+      margin-bottom: 12px;
+    }
+  }
+
+  .system-config-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .system-mode-alert {
+    border-radius: 10px;
+  }
+
+  .system-readiness-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .system-readiness-item {
+    display: grid;
+    grid-template-columns: auto minmax(130px, 0.35fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    border: 1px solid rgba(16, 24, 40, 0.08);
+    border-radius: 8px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .system-readiness-item strong {
+    color: #101828;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .system-readiness-item span {
+    color: #475467;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .system-readiness-item .ant-typography {
+    grid-column: 2 / -1;
+    font-size: 12px;
+  }
+
+  .system-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .system-status-card {
+    min-width: 0;
+  }
+
+  .system-status-title {
+    margin-bottom: 14px;
+    color: #101828;
+    font-size: 15px;
+    font-weight: 750;
+  }
+
+  .system-status-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .system-status-value {
+    color: #101828;
+    font-size: 26px;
+    font-weight: 780;
+    line-height: 1.1;
+  }
+
+  .system-status-note {
+    margin: 6px 0 12px;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  .system-risk-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .system-risk-list.compact {
+    gap: 7px;
+  }
+
+  .system-risk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #344054;
+    font-size: 13px;
+  }
+
+  .system-workflow-list {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .system-workflow-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid #eaecf0;
+    border-radius: 8px;
+    padding: 9px 10px;
+    background: #f9fafb;
+  }
+
+  .system-workflow-row > div {
+    min-width: 0;
+  }
+
+  .system-workflow-row strong {
+    display: block;
+    color: #101828;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .system-workflow-row span {
+    display: block;
+    margin-top: 3px;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .system-audit-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .system-audit-summary > div {
+    border: 1px solid #eaecf0;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f9fafb;
+  }
+
+  .system-audit-summary strong {
+    display: block;
+    color: #101828;
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .system-audit-summary span {
+    color: #667085;
+    font-size: 12px;
+  }
+
+  .system-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .system-panel {
+    min-width: 0;
+  }
+
+  .system-sync-list,
+  .system-audit-list,
+  .system-term-list,
+  .system-permission-cards {
+    display: grid;
+    gap: 10px;
+  }
+
+  .system-sync-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border: 1px solid #eaecf0;
+    border-radius: 9px;
+    padding: 12px;
+    background: #fff;
+  }
+
+  .system-sync-item > div:first-child {
+    min-width: 0;
+  }
+
+  .system-sync-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: #101828;
+    font-size: 14px;
+    font-weight: 750;
+  }
+
+  .system-sync-meta {
+    margin-top: 4px;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .system-permission-card,
+  .system-audit-item,
+  .system-term-item {
+    border: 1px solid #eaecf0;
+    border-radius: 9px;
+    padding: 12px;
+    background: #fff;
+  }
+
+  .system-permission-card > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #101828;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .system-permission-card p,
+  .system-audit-item p {
+    margin: 6px 0 0;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .system-audit-item > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .system-audit-item strong {
+    color: #101828;
+    font-size: 13px;
+  }
+
+  .system-audit-item span {
+    display: block;
+    margin-top: 6px;
+    color: #475467;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .system-term-item {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+
+  .system-term-item strong {
+    color: #101828;
+    font-size: 13px;
+  }
+
+  .system-term-item span {
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .system-definition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .system-config-page {
+    .system-status-grid,
+    .system-main-grid,
+    .system-readiness-list,
+    .system-definition-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  .system-config-page {
+    .system-status-content {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .system-audit-summary {
+      grid-template-columns: 1fr;
+    }
+
+    .system-sync-item {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .system-term-item {
+      grid-template-columns: 1fr;
+    }
+
+    .system-readiness-item {
+      grid-template-columns: 1fr;
+    }
+
+    .system-readiness-item .ant-typography {
+      grid-column: auto;
+    }
+  }
+}

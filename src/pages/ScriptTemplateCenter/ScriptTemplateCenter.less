@@ -1,0 +1,148 @@
+.script-template-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.template-operation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.template-wide-card {
+  grid-column: span 2;
+}
+
+.template-channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.template-channel-card {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  background: #fcfcfd;
+}
+
+.template-channel-card strong,
+.template-operation-card > .ant-typography {
+  color: #111827;
+}
+
+.template-channel-card span {
+  display: block;
+  color: #667085;
+  line-height: 1.5;
+}
+
+.template-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.template-kpi-grid > div {
+  padding: 14px;
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  background: #fcfcfd;
+}
+
+.template-kpi-grid span {
+  display: block;
+  color: #667085;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.template-kpi-grid strong {
+  color: #111827;
+  font-size: 24px;
+}
+
+.template-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.template-stack-list {
+  display: grid;
+  gap: 12px;
+}
+
+.template-operation-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #eaecf0;
+  border-left: 5px solid #64748b;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.template-operation-card.tone-good {
+  border-left-color: #039855;
+}
+
+.template-operation-card.tone-review {
+  border-left-color: #dc6803;
+}
+
+.template-operation-card.tone-risk {
+  border-left-color: #b42318;
+  background: #fffbfa;
+}
+
+.template-operation-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.template-operation-head strong {
+  color: #b42318;
+  font-size: 20px;
+}
+
+.template-operation-card .ant-typography {
+  margin-bottom: 8px;
+}
+
+.template-operation-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.template-operation-foot span {
+  color: #667085;
+  font-size: 13px;
+}
+
+@media (max-width: 1280px) {
+  .template-operation-layout,
+  .template-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .template-wide-card {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .template-channel-grid,
+  .template-kpi-grid,
+  .template-channel-card {
+    grid-template-columns: 1fr;
+  }
+}

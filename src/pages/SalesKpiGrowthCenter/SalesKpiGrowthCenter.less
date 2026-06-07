@@ -1,0 +1,71 @@
+.kpi-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.75fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.selected-kpi-row > td {
+  background: #fff7f5 !important;
+}
+
+.kpi-score-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kpi-gap-list {
+  display: grid;
+  gap: 10px;
+}
+
+.kpi-gap-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) minmax(150px, auto);
+  align-items: center;
+  gap: 10px;
+  color: #475467;
+  font-size: 12px;
+}
+
+.kpi-rule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kpi-rule-card {
+  padding: 12px;
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  background: #fcfcfd;
+  color: #344054;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.kpi-action-index {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #172033;
+  color: #fff;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 1180px) {
+  .kpi-layout,
+  .kpi-rule-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .kpi-gap-row {
+    grid-template-columns: 1fr;
+  }
+}

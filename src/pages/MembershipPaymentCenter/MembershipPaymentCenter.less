@@ -1,0 +1,92 @@
+.membership-payment-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.membership-renewal-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.membership-renewal-card {
+  border-left: 5px solid #cbd5e1;
+  cursor: pointer;
+}
+
+.membership-renewal-card.tone-expired,
+.membership-renewal-card.tone-failed {
+  border-left-color: #b42318;
+}
+
+.membership-renewal-card.tone-urgent,
+.membership-renewal-card.tone-offline,
+.membership-renewal-card.tone-pending {
+  border-left-color: #dc6803;
+}
+
+.membership-renewal-card.tone-success {
+  border-left-color: #039855;
+}
+
+.membership-renewal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.membership-renewal-main {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.membership-renewal-main > div {
+  min-height: 74px;
+  padding: 12px;
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  background: #fcfcfd;
+}
+
+.membership-renewal-main span {
+  display: block;
+  color: #667085;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.membership-renewal-main strong {
+  color: #111827;
+  line-height: 1.45;
+}
+
+.membership-renewal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f2f4f7;
+}
+
+@media (max-width: 1280px) {
+  .membership-renewal-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .membership-renewal-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .membership-renewal-foot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

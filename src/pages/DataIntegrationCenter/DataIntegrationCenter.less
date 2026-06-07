@@ -1,0 +1,102 @@
+.integration-mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.integration-mapping-card {
+  min-width: 0;
+}
+
+.integration-mapping-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.integration-mapping-head > div:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.integration-mapping-head strong {
+  color: #101828;
+  font-size: 15px;
+}
+
+.integration-mapping-head span {
+  color: #667085;
+  font-size: 12px;
+}
+
+.integration-rule-list {
+  display: grid;
+  gap: 8px;
+}
+
+.integration-rule-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(110px, 1fr) auto minmax(96px, 0.8fr);
+  gap: 10px;
+  align-items: center;
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+}
+
+.integration-rule-row > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.integration-rule-row span {
+  color: #667085;
+  font-size: 11px;
+}
+
+.integration-rule-row strong {
+  overflow: hidden;
+  color: #101828;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.integration-rule-row code {
+  overflow: hidden;
+  border-radius: 6px;
+  padding: 5px 7px;
+  background: #f2f4f7;
+  color: #475467;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.integration-empty-rule {
+  border: 1px dashed #d0d5dd;
+  border-radius: 8px;
+  padding: 12px;
+  color: #667085;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 1180px) {
+  .integration-mapping-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .integration-rule-row {
+    grid-template-columns: 1fr;
+  }
+}

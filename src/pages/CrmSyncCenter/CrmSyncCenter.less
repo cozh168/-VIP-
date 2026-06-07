@@ -1,0 +1,146 @@
+.crm-sync-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.crm-sync-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+}
+
+.crm-health-panel {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.crm-health-panel > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crm-health-panel span {
+  color: #667085;
+}
+
+.crm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.crm-kpi-grid > div {
+  padding: 12px;
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  background: #fcfcfd;
+}
+
+.crm-kpi-grid span {
+  display: block;
+  margin-bottom: 6px;
+  color: #667085;
+  font-size: 13px;
+}
+
+.crm-kpi-grid strong {
+  color: #111827;
+  font-size: 22px;
+}
+
+.crm-member-panel,
+.crm-exception-panel {
+  grid-column: span 2;
+}
+
+.crm-member-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.crm-member-card {
+  padding: 14px;
+  border: 1px solid #eaecf0;
+  border-left: 5px solid #039855;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.crm-member-card.pending {
+  border-left-color: #dc6803;
+}
+
+.crm-member-card.warning {
+  border-left-color: #b42318;
+  background: #fffbfa;
+}
+
+.crm-member-head {
+  margin-bottom: 10px;
+}
+
+.crm-member-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.crm-member-meta span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #667085;
+  font-size: 12px;
+}
+
+.crm-member-tags {
+  margin: 0 0 10px !important;
+  color: #667085;
+}
+
+.crm-exception-list {
+  display: grid;
+  gap: 10px;
+}
+
+.crm-exception-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fffbfa;
+}
+
+.crm-exception-list span {
+  color: #667085;
+}
+
+@media (max-width: 1280px) {
+  .crm-sync-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .crm-member-panel,
+  .crm-exception-panel {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 820px) {
+  .crm-health-panel,
+  .crm-member-list {
+    grid-template-columns: 1fr;
+  }
+
+  .crm-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
